@@ -31,9 +31,9 @@ struct OpVersionsAndSelector {
   using OpVersionsMap = std::unordered_map<std::string, std::vector<ONNX_NAMESPACE::OperatorSetVersion>>;
 
   OpVersionsAndSelector(const OpVersionsMap& ops_and_versions_in,
-                        std::unique_ptr<NodeGroupSelector> selector_in)
-      : op_versions_map{ops_and_versions_in},
-        selector{std::move(selector_in)} {}
+                        std::unique_ptr<NodeGroupSelector> selector_in);
+
+  ~OpVersionsAndSelector();
 
   OpVersionsMap op_versions_map;
   std::unique_ptr<NodeGroupSelector> selector;
